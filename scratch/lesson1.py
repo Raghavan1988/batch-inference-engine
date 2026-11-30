@@ -70,6 +70,7 @@ async def run_serial(prompts: list[str], cpu: float) -> list[tuple[str, float]]:
 async def run_concurrent(prompts: list[str], cpu: float) -> list[tuple[str, float]]:
     # gather schedules every coroutine as a Task, then waits for all of them.
     t0 = time.perf_counter()
+    #return [await fake_infer(p, cpu, t0) for p in prompts]
     return await asyncio.gather(*(fake_infer(p, cpu, t0) for p in prompts))
 
 
